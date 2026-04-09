@@ -1,22 +1,38 @@
-# Task Management API
+Task Management API 🚀
 
-## Features
-- User Authentication (JWT)
+A simple backend API built using FastAPI with JWT Authentication.
+
+Features
+
+- User Registration & Login
+- JWT Authentication
 - Create, Read, Update, Delete Tasks
-- User-specific task access
+- Protected Routes
 
-## Tech Stack
+Tech Stack
+
 - FastAPI
 - SQLAlchemy
 - SQLite
+- JWT Authentication
 
-## How to Run
-uvicorn main:app --reload
+API Endpoints
 
-## Endpoints
+Auth
+
 - POST /register
 - POST /login
+
+Tasks
+
 - GET /tasks
 - POST /tasks
 - PUT /tasks/{id}
 - DELETE /tasks/{id}
+
+How to Run
+
+pip install -r requirements.txt
+uvicorn main:app --reload
+
+Open: http://127.0.0.1:8000/docs
