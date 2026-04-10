@@ -4,8 +4,8 @@ from database import SessionLocal # type: ignore
 from schemas import TaskCreate, TaskResponse, TaskUpdate # type: ignore
 from models import User # type: ignore
 from routes.user import get_current_user # type: ignore
-from services import task_service # type: ignore
 from utils.response import success_response # type: ignore
+from services.task_service import get_tasks # type: ignore
 
 router = APIRouter()
 
@@ -24,7 +24,7 @@ def create_new_task(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    new_task = create_task(
+    new_task =  task_service.create_task( # type: ignore
         db,
         task.title,
         task.description,
@@ -39,7 +39,7 @@ def read_tasks(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    tasks = get_tasks(db, current_user.id)
+    tasks = get_tasks(db, current_user.id) # type: ignore
     return success_response("Tasks fetched successfully", tasks)
 
 
@@ -50,7 +50,7 @@ def update_existing_task(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    updated_task = update_task(
+    updated_task = task_service.update_task( # type: ignore
         db,
         task_id,
         task.title,
